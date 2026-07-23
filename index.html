@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Celebrating Krishna's Birthday 🎂 | Cosmic Galaxy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Inter:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+    "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js"
+  }
+}
+</script>
+
+  <style>
+    :root {
+      --cream: #FFEBF2;
+      --bg-pink: #FFEAF2;
+      --bg-card: #FFF5F8;
+      --mint: #C7EED9;
+      --mint-dark: #72C496;
+      --pink: #FFBCCD;
+      --pink-dark: #E85B88;
+      --pink-light: #FFE5EE;
+      --yellow: #FFECB3;
+      --yellow-dark: #F6CE5B;
+      --lav: #EBDAF8;
+      --lav-dark: #BF9BE8;
+      --ink: #3D2244;
+      --line: #3D2244;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-pink);
+      color: var(--ink);
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Fredoka', sans-serif;
+      margin: 0;
+    }
+
+    #cursor {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -70%) rotate(-12deg);
+      transition: transform .08s ease;
+    }
+
+    .outline {
+      stroke: var(--line);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .paper-bg {
+      background-image: radial-gradient(circle, rgba(61, 34, 68, 0.08) 1.2px, transparent 1.2px);
+      background-size: 26px 26px;
+    }
+
+    .pill {
+      border: 2.5px solid var(--line);
+      border-radius: 999px;
+      padding: .5rem 1.1rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: 2.5px solid var(--line);
+      border-radius: 999px;
+      padding: .85rem 1.7rem;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      cursor: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+      box-shadow: 5px 5px 0 var(--line);
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--line);
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--line);
+    }
+
+    .float {
+      animation: float 5.5s ease-in-out infinite;
+    }
+
+    .float2 {
+      animation: float 6.5s ease-in-out infinite 1s;
+    }
+
+    .float3 {
+      animation: float 4.5s ease-in-out infinite .5s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(var(--r, 0deg));
+      }
+
+      50% {
+        transform: translateY(-14px) rotate(var(--r, 0deg));
+      }
+    }
+
+    .wavy-stripes {
+      background: repeating-linear-gradient(115deg, var(--mint) 0 14px, var(--bg-pink) 14px 20px);
+      border: 2.5px solid var(--line);
+    }
+
+    .wavy-stripes-pink {
+      background: repeating-linear-gradient(115deg, var(--pink) 0 14px, var(--bg-pink) 14px 20px);
+      border: 2.5px solid var(--line);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.on {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 2.5px solid var(--line);
+      border-bottom: 2.5px solid var(--line);
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: scroll 18s linear infinite;
+    }
+
+    @keyframes scroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    ::selection {
+      background: var(--yellow-dark);
+      color: var(--ink);
+    }
+
+    /* ===== MOBILE RESPONSIVE ===== */
+    @media (max-width:768px) {
+      #cursor {
+        display: none;
+      }
+
+      body {
+        cursor: auto;
+        font-size: 15px;
+      }
+
+      .btn {
+        cursor: pointer;
+        padding: .75rem 1.3rem;
+        font-size: .95rem;
+        box-shadow: 4px 4px 0 var(--line);
+      }
+
+      .pill {
+        padding: .4rem .9rem;
+        font-size: .82rem;
+      }
+
+      main {
+        padding: 0 14px !important;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: space-between !important;
+        padding: 14px 0 !important;
+      }
+
+      nav>div,
+      nav>a,
+      nav>button {
+        font-size: .78rem !important;
+        padding: .38rem .8rem !important;
+      }
+
+      #hero-grid {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+        text-align: center;
+        padding: 20px 0 10px !important;
+      }
+
+      #hero-grid h1 {
+        font-size: clamp(2.2rem, 11vw, 3.2rem) !important;
+        line-height: 1.0 !important;
+      }
+
+      #hero-grid>div:first-child>.pill {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      #hero-grid .btn-row {
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      #hero-grid .btn-row .btn {
+        width: 100%;
+        max-width: 280px;
+        text-align: center;
+      }
+
+      #countdown {
+        justify-content: center;
+        gap: 8px;
+      }
+
+      #countdown .pill {
+        min-width: 54px !important;
+      }
+
+      .hero-card-wrap {
+        max-width: 100%;
+        margin: 0 auto;
+      }
+
+      .hero-card-wrap>div {
+        padding: 20px !important;
+      }
+
+      #message {
+        grid-template-columns: 1fr !important;
+        padding: 30px 0 !important;
+        gap: 16px !important;
+      }
+
+      #message>div {
+        padding: 20px !important;
+      }
+
+      #message h3 {
+        font-size: 1.5rem !important;
+      }
+
+      #feature-cards {
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+        padding-bottom: 40px !important;
+      }
+
+      .float,
+      .float2,
+      .float3 {
+        display: none !important;
+      }
+
+      h1 {
+        letter-spacing: -0.02em;
+      }
+
+      section {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      .marquee-track {
+        font-size: 1rem !important;
+      }
+
+      #galaxyWelcomeCard {
+        padding: 24px 16px !important;
+      }
+
+      #galaxyWelcomeCard h3 {
+        font-size: 1.5rem !important;
+      }
+
+      #galaxyWelcomeCard p {
+        font-size: .85rem !important;
+      }
+
+      #btnExploreOrbit {
+        padding: 12px 28px !important;
+        font-size: .95rem !important;
+      }
+
+      .glass-panel h2 {
+        font-size: 1.1rem !important;
+      }
+    }
+
+    @media (max-width:420px) {
+      #hero-grid h1 {
+        font-size: clamp(2rem, 10vw, 2.8rem) !important;
+      }
+
+      .pill {
+        padding: .35rem .75rem;
+        font-size: .75rem;
+      }
+
+      nav {
+        gap: 6px;
+      }
+
+      #message h3 {
+        font-size: 1.3rem !important;
+      }
+    }
+
+    /* Gate shaking keyframes */
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0) scale(1);
+      }
+
+      20%,
+      60% {
+        transform: translateX(-8px) scale(0.99);
+      }
+
+      40%,
+      80% {
+        transform: translateX(8px) scale(1.01);
+      }
+    }
+
+    .shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    /* ===== HIGH-END 3D THREE.JS GALAXY OVERLAY ===== */
+    #galaxyOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: #010103;
+      display: none;
+      overflow: hidden;
+      user-select: none;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+    }
+
+    #galaxyOverlay.open {
+      display: block;
+    }
+
+    #galaxyOverlay canvas {
+      display: block;
+      outline: none;
+    }
+
+    .glass-panel {
+      background: rgba(10, 10, 24, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 20px;
+      border: 1px solid rgba(217, 70, 239, 0.25);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 0 15px rgba(167, 139, 250, 0.08);
+    }
+
+    .glow-text {
+      text-shadow: 0 0 15px rgba(217, 70, 239, 0.8), 0 0 30px rgba(167, 139, 250, 0.4);
+    }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, #e9d5ff 0%, #ffffff 25%, #c084fc 50%, #ffffff 75%, #e9d5ff 100%);
+      background-size: 200% auto;
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmer 2.5s linear infinite;
+      text-shadow: 0 0 20px rgba(192, 132, 252, 0.5);
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    /* Custom Cursor override in Galaxy */
+    #galaxyOverlay.open~#cursor {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="paper-bg">
+
+  <!-- ===== 3D KRISHNA'S GALAXY OVERLAY ===== -->
+  <div id="galaxyOverlay">
+    <!-- Three.js Canvas Container -->
+    <div id="galaxyMount" style="position:absolute; inset:0;"></div>
+
+    <!-- Loading Screen Canvas & Progress -->
+    <div id="galaxyLoadingScreen"
+      style="position:fixed; inset:0; z-index:100; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; transition:opacity 1.2s ease, visibility 1.2s ease; background:radial-gradient(circle at center, #0d021a 0%, #000000 70%, #000000 100%);">
+      <canvas id="galaxyLoadingCanvas" style="position:absolute; inset:0; z-index:1; pointer-events:none;"></canvas>
+
+      <div
+        style="position:relative; z-index:2; text-align:center; pointer-events:none; margin-top:50px; text-shadow:0 4px 20px rgba(0,0,0,0.9);">
+        <h1 class="shimmer-text"
+          style="font-size:clamp(1.4rem, 4vw, 2.2rem); font-weight:700; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:12px; font-family:'Fredoka',sans-serif;">
+          ASSEMBLING KRISHNA'S MEMORY BELT
+        </h1>
+        <p
+          style="font-size:0.75rem; color:#f5d0fe; letter-spacing:0.3em; text-transform:uppercase; animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;">
+          Unlocking Starlight Memories...
+        </p>
+
+        <div
+          style="width:260px; height:6px; background:#1e1b4b; border-radius:999px; margin:24px auto 0; overflow:hidden; border:1px solid rgba(217,70,239,0.3);">
+          <div id="galaxyProgressBar"
+            style="height:100%; width:0%; background:linear-gradient(90deg, #8b5cf6, #d946ef, #f59e0b); transition:width 0.3s ease;">
+          </div>
+        </div>
+        <div id="galaxyProgressText"
+          style="font-size:0.7rem; color:#cbd5e1; margin-top:8px; font-family:'Inter',sans-serif;">Scanning photos...
+        </div>
+      </div>
+    </div>
+
+    <!-- UI Overlay -->
+    <div id="galaxyUI"
+      style="position:fixed; inset:0; z-index:20; display:flex; flex-direction:column; justify-content:space-between; padding:16px; pointer-events:none; transition:opacity 1s ease;">
+
+      <!-- Header -->
+      <header style="display:flex; justify-content:space-between; align-items:flex-start; pointer-events:auto;">
+        <div class="glass-panel" style="padding:10px 20px; max-width:90vw;">
+          <h2
+            style="font-size:clamp(1.2rem, 3.5vw, 1.8rem); font-weight:700; background:linear-gradient(90deg, #c084fc, #f472b6, #fbbf24); -webkit-background-clip:text; background-clip:text; color:transparent; font-family:'Fredoka',sans-serif;">
+            Krishna's Cosmic Universe
+          </h2>
+          <p style="font-size:0.65rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.25em; margin-top:2px;">
+            All of Krishna's beauty written into the stars
+          </p>
+        </div>
+
+        <button id="closeGalaxy" title="Return to Celebration"
+          style="width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,0.1); border:1.5px solid rgba(255,255,255,0.3); color:#fff; font-size:1.2rem; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.3s ease; box-shadow:0 0 15px rgba(217,70,239,0.3);"
+          onmouseover="this.style.transform='scale(1.1)'; this.style.borderColor='#f472b6';"
+          onmouseout="this.style.transform='scale(1)'; this.style.borderColor='rgba(255,255,255,0.3)';">
+          ✕
+        </button>
+      </header>
+
+      <!-- Center Intro Modal -->
+      <main
+        style="display:flex; flex-direction:column; align-items:center; text-align:center; max-width:580px; margin:0 auto; pointer-events:none;">
+        <div id="galaxyWelcomeCard" class="glass-panel"
+          style="padding:32px 24px; pointer-events:auto; transition:all 0.8s ease; width:100%;">
+          <h3
+            style="font-size:clamp(1.8rem, 4vw, 2.4rem); font-weight:400; margin-bottom:12px; font-family:'Fredoka',sans-serif; color:#fff;"
+            class="glow-text">
+            Krishna's Memory Galaxy
+          </h3>
+          <p style="color:#e2e8f0; margin-bottom:24px; line-height:1.7; font-weight:300; font-size:0.95rem;">
+            "A universe built from quiet memories and the kind of beauty that lingers like starlight. Every heart, every
+            smile, every fleeting moment continues to orbit around Krishna as if gravity itself was created by her
+            existence."
+          </p>
+          <button id="btnExploreOrbit"
+            style="padding:14px 36px; background:linear-gradient(90deg, #7c3aed, #d946ef); border:none; color:#fff; border-radius:999px; font-weight:700; font-size:1rem; cursor:pointer; transition:all 0.3s ease; box-shadow:0 0 30px rgba(167,139,250,0.6); font-family:'Fredoka',sans-serif;"
+            onmouseover="this.style.transform='scale(1.08)'; this.style.boxShadow='0 0 40px rgba(217,70,239,0.8)';"
+            onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 0 30px rgba(167,139,250,0.6)';">
+            Explore Heart
+          </button>
+        </div>
+      </main>
+
+      <!-- Clean Footer -->
+      <div></div>
+
+    </div>
+  </div>
+
+  <svg id="cursor" viewBox="0 0 40 40">
+    <path class="outline" fill="#fff" d="M8 4 L8 30 L15 24 L20 34 L25 32 L20 22 L30 22 Z" />
+  </svg>
+
+  <!-- decorative floating doodles -->
+  <svg class="float" style="--r:-8deg; position:fixed; top:14%; left:4%; width:60px; z-index:1;" viewBox="0 0 60 54">
+    <path class="outline" fill="var(--pink)"
+      d="M30 50 C 5 32, 2 12, 18 6 C 26 3, 30 10, 30 14 C 30 10, 34 3, 42 6 C 58 12, 55 32, 30 50 Z" />
+  </svg>
+  <svg class="float2" style="--r:10deg; position:fixed; top:60%; right:5%; width:46px; z-index:1;" viewBox="0 0 60 54">
+    <path class="outline" fill="var(--lav)"
+      d="M30 50 C 5 32, 2 12, 18 6 C 26 3, 30 10, 30 14 C 30 10, 34 3, 42 6 C 58 12, 55 32, 30 50 Z" />
+  </svg>
+
+  <div
+    style="position:fixed; top:0; left:0; height:6px; width:0%; background:var(--mint-dark); border-bottom:2.5px solid var(--line); z-index:200;"
+    id="progress"></div>
+
+  <!-- ===== BIRTHDAY GATE OVERLAY ===== -->
+  <div id="birthdayGate" class="paper-bg"
+    style="position:fixed; inset:0; z-index:10000; display:flex; flex-direction:column; align-items:center; justify-content:center; background-color:var(--bg-pink); transition:transform 0.8s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;">
+    <!-- Floating background decorations in gate -->
+    <svg class="float" style="--r:-8deg; position:absolute; top:12%; left:8%; width:60px;" viewBox="0 0 60 54">
+      <path class="outline" fill="var(--pink)"
+        d="M30 50 C 5 32, 2 12, 18 6 C 26 3, 30 10, 30 14 C 30 10, 34 3, 42 6 C 58 12, 55 32, 30 50 Z" />
+    </svg>
+    <svg class="float2" style="--r:10deg; position:absolute; bottom:15%; right:8%; width:46px;" viewBox="0 0 60 54">
+      <path class="outline" fill="var(--lav)"
+        d="M30 50 C 5 32, 2 12, 18 6 C 26 3, 30 10, 30 14 C 30 10, 34 3, 42 6 C 58 12, 55 32, 30 50 Z" />
+    </svg>
+
+    <div id="gateCard"
+      style="width:90%; max-width:480px; padding:40px 24px; border:2.5px solid var(--line); border-radius:24px; background:var(--bg-card); box-shadow:8px 8px 0 var(--line); text-align:center; transition:transform 0.3s ease;">
+      <div class="pill"
+        style="background:var(--pink-light); display:inline-flex; align-items:center; gap:6px; margin-bottom:20px; font-family:'Fredoka',sans-serif;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--pink-dark)" stroke="var(--ink)" stroke-width="1.5">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+        CELEBRATION PORTAL
+      </div>
+
+      <h2 style="font-size:clamp(1.8rem, 5vw, 2.4rem); text-transform:uppercase; margin-bottom:12px; line-height:1.05;">
+        Krishna's<br /><span style="color:var(--pink-dark); -webkit-text-stroke:1.5px var(--ink);">Birthday Gate</span>
+      </h2>
+
+      <p style="font-size:0.95rem; margin-bottom:24px; line-height:1.5; color:var(--ink); opacity:0.85;">
+        The gateway to Krishna's birthday celebration. Unlock the portal to explore the magic!
+      </p>
+
+      <!-- Gate countdown -->
+      <div id="gateCountdown"
+        style="display:flex; gap:12px; justify-content:center; margin-bottom:24px; flex-wrap:wrap;"></div>
+
+      <!-- Alert Area -->
+      <div id="gateMessage"
+        style="min-height:24px; margin-bottom:16px; font-weight:600; font-size:0.9rem; color:var(--pink-dark); opacity:0; transition:opacity 0.25s ease;">
+        Wait for the time first! 🌸
+      </div>
+
+      <button id="btnOpenGate" class="btn"
+        style="background:var(--ink); color:#fff; width:100%; max-width:260px; display:inline-flex; align-items:center; justify-content:center; gap:8px;">
+        <svg id="gateLockIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span id="gateBtnText">Unlock Portal</span>
+      </button>
+    </div>
+  </div>
+
+  <main style="max-width:1200px; margin:0 auto; padding:0 20px;">
+
+    <!-- NAV -->
+    <nav style="display:flex; align-items:center; justify-content:space-between; padding:24px 0;">
+      <div class="pill" style="background:var(--yellow); display:flex; align-items:center; gap:6px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        Krishna's Day
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a href="#message" class="pill"
+          style="background:var(--bg-card); text-decoration:none; color:var(--ink);">Wishes</a>
+        <button id="openGalaxyNav" class="pill"
+          style="background:linear-gradient(120deg,var(--lav),var(--pink)); border:2.5px solid var(--line); cursor:pointer; font-family:inherit; display:flex; align-items:center; gap:5px;">
+          <i class="fa-solid fa-heart fa-beat" style="color: #ff0000;"></i>
+          My heart as your gift
+        </button>
+      </div>
+      <div class="pill" style="background:var(--mint); display:flex; align-items:center; gap:6px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        25 July
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero-grid"
+      style="padding:40px 0 20px; display:grid; grid-template-columns:1.15fr 0.85fr; gap:40px; align-items:center;">
+      <div class="reveal">
+        <div class="pill"
+          style="background:var(--bg-card); display:inline-flex; align-items:center; gap:6px; transform:rotate(-2deg); margin-bottom:18px; font-family:'Fredoka',sans-serif;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--yellow-dark)" stroke="var(--ink)"
+            stroke-width="1.5">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          THIS WEEKEND
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--yellow-dark)" stroke="var(--ink)"
+            stroke-width="1.5">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        </div>
+        <h1
+          style="font-size:clamp(2.6rem, 7vw, 5rem); line-height:0.95; text-transform:uppercase; letter-spacing:-0.01em;">
+          Celebrating<br />
+          <span style="color:var(--pink-dark); -webkit-text-stroke:2px var(--ink);">Krishna's</span><br />
+          Birthday!
+        </h1>
+        <p class="pill"
+          style="background:var(--yellow); display:block; margin-top:20px; font-size:1.05rem; line-height:1.5;">
+          To my favourite person happy birthday, Krishna! Today the whole world gets to celebrate the
+          exact reason my life is louder, sillier and so much brighter. 25th July belongs to you.
+        </p>
+        <div class="btn-row" style="display:flex; gap:14px; flex-wrap:wrap; margin-top:24px;">
+          <a href="#message" class="btn"
+            style="background:var(--ink); color:#fff; display:inline-flex; align-items:center; gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            Open Card
+          </a>
+          <button id="openGalaxy" class="btn"
+            style="background:linear-gradient(120deg,var(--lav),var(--pink)); border:2.5px solid var(--line); display:inline-flex; align-items:center; gap:8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2"
+              stroke-linecap="round">
+              <circle cx="12" cy="12" r="3" />
+              <path
+                d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12" />
+            </svg>
+            Krishna's Galaxy
+          </button>
+        </div>
+      </div>
+
+      <div class="reveal hero-card-wrap" style="position:relative;">
+        <div
+          style="--r:1deg; border:2.5px solid var(--line); border-radius:20px; background:var(--bg-card); box-shadow:7px 7px 0 var(--line); padding:28px; text-align:center;">
+          <div class="pill" style="background:var(--pink); display:inline-block; font-size:.8rem; margin-bottom:20px;">
+            HAPPY BIRTHDAY</div>
+          <!-- SVG Birthday Cake -->
+          <svg viewBox="0 0 160 180" width="100%" style="max-width:220px; display:block; margin:0 auto;"
+            xmlns="http://www.w3.org/2000/svg">
+            <!-- Candles -->
+            <rect x="44" y="28" width="10" height="30" rx="5" fill="#FFBCCD" stroke="#3D2244" stroke-width="2" />
+            <rect x="75" y="18" width="10" height="40" rx="5" fill="#C7EED9" stroke="#3D2244" stroke-width="2" />
+            <rect x="106" y="28" width="10" height="30" rx="5" fill="#EBDAF8" stroke="#3D2244" stroke-width="2" />
+            <!-- Flames -->
+            <ellipse cx="49" cy="25" rx="5" ry="8" fill="#F6CE5B" stroke="#E85B88" stroke-width="1.2" />
+            <ellipse cx="80" cy="15" rx="5" ry="8" fill="#F6CE5B" stroke="#E85B88" stroke-width="1.2" />
+            <ellipse cx="111" cy="25" rx="5" ry="8" fill="#F6CE5B" stroke="#E85B88" stroke-width="1.2" />
+            <!-- Top cake tier -->
+            <rect x="30" y="58" width="100" height="38" rx="10" fill="#FFF5F8" stroke="#3D2244" stroke-width="2.5" />
+            <path d="M30 72 Q55 62 80 72 Q105 82 130 72" fill="none" stroke="#FFBCCD" stroke-width="2.5"
+              stroke-linecap="round" />
+            <path d="M30 80 Q55 70 80 80 Q105 90 130 80" fill="none" stroke="#C7EED9" stroke-width="2"
+              stroke-linecap="round" />
+            <!-- Bottom cake tier -->
+            <rect x="18" y="96" width="124" height="54" rx="10" fill="#FFF5F8" stroke="#3D2244" stroke-width="2.5" />
+            <path d="M18 112 Q42 100 67 112 Q92 124 117 112 Q130 106 142 112" fill="none" stroke="#FFBCCD"
+              stroke-width="2.5" stroke-linecap="round" />
+            <path d="M18 122 Q42 110 67 122 Q92 134 117 122 Q130 116 142 122" fill="none" stroke="#EBDAF8"
+              stroke-width="2" stroke-linecap="round" />
+            <!-- Dots on bottom tier -->
+            <circle cx="44" cy="133" r="5" fill="#E85B88" stroke="#3D2244" stroke-width="1.5" />
+            <circle cx="68" cy="138" r="4" fill="#BF9BE8" stroke="#3D2244" stroke-width="1.5" />
+            <circle cx="92" cy="133" r="5" fill="#72C496" stroke="#3D2244" stroke-width="1.5" />
+            <circle cx="116" cy="138" r="4" fill="#F6CE5B" stroke="#3D2244" stroke-width="1.5" />
+            <!-- Plate -->
+            <ellipse cx="80" cy="150" rx="72" ry="10" fill="#FFBCCD" stroke="#3D2244" stroke-width="2" />
+            <!-- Hearts -->
+            <path
+              d="M72 168 C72 166 70 164 68 164 C66 164 64 166 64 168 C64 170 68 174 72 176 C76 174 80 170 80 168 C80 166 78 164 76 164 C74 164 72 166 72 168Z"
+              fill="#E85B88" />
+            <path
+              d="M96 165 C96 163.5 94.5 162 93 162 C91.5 162 90 163.5 90 165 C90 167 93 170 96 171.5 C99 170 102 167 102 165 C102 163.5 100.5 162 99 162 C97.5 162 96 163.5 96 165Z"
+              fill="#E85B88" />
+          </svg>
+          <p
+            style="font-family:'Fredoka',sans-serif; font-size:1.1rem; font-weight:600; margin-top:14px; color:var(--pink-dark);">
+            25th July is yours!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- marquee -->
+  <div class="marquee-wrap" style="background:var(--pink-light); margin-top:30px;">
+    <div class="marquee-track"
+      style="font-family:'Fredoka',sans-serif; font-weight:600; font-size:1.3rem; padding:12px 0;">
+      <span>&#9733; HAPPY BIRTHDAY KRISHNA &nbsp; &#9825; CELEBRATE BIG &nbsp; &#9733; BEST FRIEND FOREVER &nbsp;
+        &#9679; 25 JULY &nbsp; &#9733; HAPPY BIRTHDAY KRISHNA &nbsp; &#9825; CELEBRATE BIG &nbsp; &#9733; BEST FRIEND
+        FOREVER &nbsp; &#9679; 25 JULY &nbsp;</span>
+      <span>&#9733; HAPPY BIRTHDAY KRISHNA &nbsp; &#9825; CELEBRATE BIG &nbsp; &#9733; BEST FRIEND FOREVER &nbsp;
+        &#9679; 25 JULY &nbsp; &#9733; HAPPY BIRTHDAY KRISHNA &nbsp; &#9825; CELEBRATE BIG &nbsp; &#9733; BEST FRIEND
+        FOREVER &nbsp; &#9679; 25 JULY &nbsp;</span>
+    </div>
+  </div>
+
+  <main style="max-width:1200px; margin:0 auto; padding:0 20px;">
+
+    <!-- MESSAGE -->
+    <section id="message"
+      style="padding:60px 0; display:grid; grid-template-columns:1fr 1fr; gap:24px; scroll-margin-top:20px;">
+      <div class="reveal"
+        style="border:2.5px solid var(--line); border-radius:18px; padding:28px; background:var(--bg-card); box-shadow:6px 6px 0 var(--line);">
+        <div class="pill" style="background:var(--pink); display:inline-block; font-size:.85rem; margin-bottom:14px;">
+          MESSAGE FOR YOU</div>
+        <h3 style="font-size:2rem; text-transform:uppercase; margin-bottom:12px;">Krishna, you deserve the whole world
+          today.</h3>
+        <p style="font-size:1.05rem; line-height:1.7;">
+          Krishna, you are the kind of beautiful soul who brings light to the darkest corners and warmth to every single
+          day. Having you as my best friend has been the greatest blessing of my life. You show up for everyone with so
+          much love, grace, and heart—and today, I want the whole world to revolve around making you feel special. From
+          our silliest inside jokes to the late-night calls where we share our deepest dreams, you've made my life
+          infinitely brighter. I love you more than words can ever capture, and I hope this year wraps you in the same
+          happiness you give to everyone else. Happy Birthday, my favorite person.
+        </p>
+      </div>
+      <div class="reveal"
+        style="border:2.5px solid var(--line); border-radius:18px; padding:28px; background:var(--yellow); box-shadow:6px 6px 0 var(--line);">
+        <div class="pill"
+          style="background:var(--bg-card); display:inline-block; font-size:.85rem; margin-bottom:14px;">FOR MY ONLINE
+          BESTIE</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div
+            style="background:var(--bg-card); border:2px solid var(--line); border-radius:10px; padding:12px; font-family:'Fredoka',sans-serif; font-weight:500; display:flex; align-items:center; gap:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+            A friendship that started with just a chat and turned into something real
+          </div>
+          <div
+            style="background:var(--bg-card); border:2px solid var(--line); border-radius:10px; padding:12px; font-family:'Fredoka',sans-serif; font-weight:500; display:flex; align-items:center; gap:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2"
+              stroke-linecap="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            </svg>
+            Miles apart, but never once far — distance was never our thing
+          </div>
+          <div
+            style="background:var(--bg-card); border:2px solid var(--line); border-radius:10px; padding:12px; font-family:'Fredoka',sans-serif; font-weight:500; display:flex; align-items:center; gap:10px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2"
+              stroke-linecap="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            Hoping this is the year we finally meet in person
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE CARDS -->
+    <section id="feature-cards" style="padding:0 0 60px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+      <div class="reveal wavy-stripes" style="border-radius:16px; padding:22px; box-shadow:5px 5px 0 var(--line);">
+        <div style="background:var(--bg-card); border:2px solid var(--line); border-radius:12px; padding:18px;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--pink-dark)" stroke-width="2"
+            stroke-linecap="round">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+          <h4 style="text-transform:uppercase; font-size:1.3rem; margin-top:8px;">Main Character Energy</h4>
+          <p style="margin-top:6px;">Keep shining, Krishna — today's spotlight is all yours.</p>
+        </div>
+      </div>
+      <div class="reveal"
+        style="background:var(--lav); border-radius:16px; padding:22px; box-shadow:5px 5px 0 var(--line); border:2.5px solid var(--line);">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--lav-dark)" stroke-width="2"
+          stroke-linecap="round">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+        <h4 style="text-transform:uppercase; font-size:1.3rem; margin-top:8px;">Wish List</h4>
+        <p style="margin-top:6px;">May every little plan today turn into a happy memory.</p>
+      </div>
+      <div class="reveal wavy-stripes-pink" style="border-radius:16px; padding:22px; box-shadow:5px 5px 0 var(--line);">
+        <div style="background:var(--bg-card); border:2px solid var(--line); border-radius:12px; padding:18px;">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--pink-dark)" stroke-width="2"
+            stroke-linecap="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          <h4 style="text-transform:uppercase; font-size:1.3rem; margin-top:8px;">Love Notes</h4>
+          <p style="margin-top:6px;">You're appreciated, celebrated, and so deeply loved.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL NOTE -->
+    <section style="padding:0 0 80px;">
+      <div class="reveal"
+        style="background:var(--ink); color:#fff; border-radius:20px; padding:44px; box-shadow:7px 7px 0 var(--pink-dark);">
+        <div class="pill"
+          style="background:var(--pink); color:var(--ink); display:inline-block; font-size:.85rem; margin-bottom:16px;">
+          FINAL NOTE</div>
+        <h3 style="font-size:clamp(1.8rem,4vw,2.6rem); text-transform:uppercase; line-height:1.15; margin-bottom:14px;">
+          May this year bring you boldest dreams and sweetest wins.</h3>
+        <p style="font-size:1.1rem; opacity:.9;">Here's to more laughter, more freedom, more joy — and a friendship that
+          only gets better with every candle. Happy birthday, Krishna. I love you endlessly.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // custom cursor
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // scroll reveal
+    const items = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('on'); });
+    }, { threshold: .12 });
+    items.forEach(i => io.observe(i));
+
+    // progress bar
+    const bar = document.getElementById('progress');
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+    };
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    // Lock page scrolling initially while gate is closed
+    document.body.style.overflow = 'hidden';
+
+    // countdown to July 25
+    let canOpenGate = false;
+    const gateMessage = document.getElementById('gateMessage');
+    const gateCard = document.getElementById('gateCard');
+    const btnOpenGate = document.getElementById('btnOpenGate');
+    const gateLockIcon = document.getElementById('gateLockIcon');
+    const gateBtnText = document.getElementById('gateBtnText');
+
+    function renderCountdown() {
+      const now = new Date();
+      // Set to a fixed target date (July 25, 2026) so it never rolls over to the next year
+      const target = new Date(2026, 6, 23, 0, 0, 0); // Month 6 is July
+      const diff = target - now;
+
+      const box = (label, val) => `<div class="pill" style="background:var(--bg-card); text-align:center; min-width:64px; font-family:'Fredoka',sans-serif;"><div style="font-size:1.3rem; font-weight:700;">${val}</div><div style="font-size:.65rem; letter-spacing:.05em; text-transform:uppercase;">${label}</div></div>`;
+
+      if (diff <= 0) {
+        canOpenGate = true;
+        document.getElementById('gateCountdown').innerHTML = box('days', 0) + box('hrs', 0) + box('min', '00') + box('sec', '00');
+        gateLockIcon.innerHTML = `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>`;
+        gateBtnText.textContent = "Open Gate ✨";
+      } else {
+        canOpenGate = false;
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        // format single digits with leading zero for mm/ss
+        const formattedMin = m < 10 ? '0' + m : m;
+        const formattedSec = s < 10 ? '0' + s : s;
+
+        document.getElementById('gateCountdown').innerHTML = box('days', d) + box('hrs', h) + box('min', formattedMin) + box('sec', formattedSec);
+        gateLockIcon.innerHTML = `<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>`;
+        gateBtnText.textContent = "Unlock Portal";
+      }
+    }
+
+    btnOpenGate.addEventListener('click', () => {
+      if (canOpenGate) {
+        const gate = document.getElementById('birthdayGate');
+        gate.style.transform = 'translateY(-100%)';
+        gate.style.opacity = '0';
+        document.body.style.overflow = 'auto';
+        setTimeout(() => {
+          gate.style.display = 'none';
+        }, 800);
+      } else {
+        // Shake animation
+        gateCard.classList.add('shake');
+        setTimeout(() => {
+          gateCard.classList.remove('shake');
+        }, 400);
+
+        // Show warning message
+        gateMessage.style.opacity = '1';
+        setTimeout(() => {
+          gateMessage.style.opacity = '0';
+        }, 3000);
+      }
+    });
+
+    renderCountdown();
+    setInterval(renderCountdown, 1000);
+
+    document.querySelectorAll('a,button,.btn').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%,-70%) rotate(-12deg) scale(1.3)');
+      el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%,-70%) rotate(-12deg) scale(1)');
+    });
+  </script>
+
+  <!-- ===== THREE.JS 3D COSMIC GALAXY ENGINE ===== -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+    import { FontLoader } from 'three/addons/loaders/FontLoader.js';
+    import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
+    import gsap from 'gsap';
+
+    // Overlay DOM elements
+    const overlay = document.getElementById('galaxyOverlay');
+    const openBtn = document.getElementById('openGalaxy');
+    const openNavBtn = document.getElementById('openGalaxyNav');
+    const closeBtn = document.getElementById('closeGalaxy');
+    const mountEl = document.getElementById('galaxyMount');
+    const loadingScreen = document.getElementById('galaxyLoadingScreen');
+    const loadingCanvas = document.getElementById('galaxyLoadingCanvas');
+    const progressBar = document.getElementById('galaxyProgressBar');
+    const progressText = document.getElementById('galaxyProgressText');
+    const welcomeCard = document.getElementById('galaxyWelcomeCard');
+    const exploreBtn = document.getElementById('btnExploreOrbit');
+
+    let isGalaxyInitialized = false;
+    let isStarted = false;
+    let userInteracted = false;
+    let startParametricRoaming = false;
+    let loadedPhotoUrls = [];
+
+    // Three.js instances
+    let scene, camera, renderer, controls, composer;
+    let galaxyPoints, starField, photoGalaxyGroup, galacticCore;
+    let textGroup, nebulaGroup;
+    let shootingStars = [];
+    let distantGalaxies = [];
+    let photoMeshes = [];
+    let animationFrameId;
+    const clock = new THREE.Clock();
+    let previousTime = 0;
+    let cameraTween = null;
+
+    // Loading Screen Galaxy Canvas Animation
+    let loadingAnimId;
+    function initLoadingCanvas() {
+      const ctx = loadingCanvas.getContext('2d');
+      let w = loadingCanvas.width = window.innerWidth;
+      let h = loadingCanvas.height = window.innerHeight;
+      const particles = [];
+      const galaxyColors = ['#ffffff', '#e9d5ff', '#c084fc', '#9333ea', '#f472b6'];
+      const arms = 10;
+      const maxR = Math.min(w, h) * 0.4;
+
+      for (let i = 0; i < 300; i++) {
+        const pow = Math.pow(Math.random(), 2.0);
+        const dist = pow * maxR;
+        const offset = (Math.floor(Math.random() * arms) / arms) * Math.PI * 2;
+        const angle = offset + dist * 0.02;
+        const dispersion = (1 - pow) * (Math.random() - 0.5) * 35;
+        particles.push({
+          dist, angle, dispersion,
+          size: Math.random() * 1.5 + 0.5,
+          color: galaxyColors[Math.floor(Math.random() * galaxyColors.length)],
+          speed: 0.001 + (1 - pow) * 0.002,
+          shimmerPhase: Math.random() * Math.PI * 2,
+          shimmerSpeed: 0.02 + Math.random() * 0.02
+        });
+      }
+
+      function loop() {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = 'rgba(13, 2, 26, 0.3)';
+        ctx.fillRect(0, 0, w, h);
+        ctx.globalCompositeOperation = 'lighter';
+
+        particles.forEach(p => {
+          p.angle += p.speed;
+          const x = w / 2 + Math.cos(p.angle) * p.dist + Math.cos(p.angle + Math.PI / 2) * p.dispersion;
+          const y = h / 2 + Math.sin(p.angle) * p.dist + Math.sin(p.angle + Math.PI / 2) * p.dispersion;
+          p.shimmerPhase += p.shimmerSpeed;
+          const alpha = 0.3 + Math.sin(p.shimmerPhase) * 0.7;
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+          ctx.fillRect(x - p.size / 2, y - p.size / 2, p.size, p.size);
+        });
+
+        ctx.globalAlpha = 1;
+        loadingAnimId = requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // Discover photos in `photos/` folder
+    async function scanPhotos() {
+      const found = [];
+      const MAX_PHOTOS = 100;
+      const EXTENSIONS = ['jpeg', 'jpg', 'png', 'webp'];
+
+      for (let i = 1; i <= MAX_PHOTOS; i++) {
+        let matchedSrc = null;
+        for (const ext of EXTENSIONS) {
+          const src = `photos/${i}.${ext}`;
+          const exists = await new Promise(res => {
+            const img = new Image();
+            img.onload = () => res(src);
+            img.onerror = () => res(null);
+            img.src = src;
+          });
+          if (exists) {
+            matchedSrc = exists;
+            break;
+          }
+        }
+        if (matchedSrc) {
+          found.push(matchedSrc);
+        } else if (i > 10 && found.length === 0) {
+          break;
+        }
+      }
+
+      return found;
+    }
+
+    // Optimized texture loader
+    function loadTextureOptimized(url) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.src = url;
+        img.onload = () => {
+          const aspect = img.width / img.height;
+          const MAX_SIZE = 512;
+          let finalImg = img;
+          if (img.width > MAX_SIZE || img.height > MAX_SIZE) {
+            const canvas = document.createElement('canvas');
+            if (img.width > img.height) {
+              canvas.width = MAX_SIZE;
+              canvas.height = MAX_SIZE / aspect;
+            } else {
+              canvas.height = MAX_SIZE;
+              canvas.width = MAX_SIZE * aspect;
+            }
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            finalImg = canvas;
+          }
+          const texture = new THREE.CanvasTexture(finalImg);
+          texture.colorSpace = THREE.SRGBColorSpace;
+          texture.generateMipmaps = false;
+          texture.minFilter = THREE.LinearFilter;
+          resolve({ texture, aspect });
+        };
+        img.onerror = () => resolve(null);
+      });
+    }
+
+    // Build 3D Photo Belt Galaxy
+    async function createPhotoGalaxyOptimized(urls) {
+      photoGalaxyGroup = new THREE.Group();
+      photoMeshes = [];
+      if (urls.length === 0) return;
+
+      const chunkSize = 10;
+      let currentLoaded = 0;
+
+      for (let i = 0; i < urls.length; i += chunkSize) {
+        const chunk = urls.slice(i, i + chunkSize);
+        const results = await Promise.all(chunk.map(url => loadTextureOptimized(url)));
+
+        results.forEach(res => {
+          if (!res) return;
+          const { texture, aspect } = res;
+          const targetHeight = 2.0;
+          const targetWidth = targetHeight * aspect;
+
+          const geometry = new THREE.PlaneGeometry(targetWidth, targetHeight);
+          const material = new THREE.MeshBasicMaterial({
+            map: texture,
+            side: THREE.DoubleSide
+          });
+
+          const mesh = new THREE.Mesh(geometry, material);
+
+          // Glowing border frame around photo
+          const edges = new THREE.EdgesGeometry(geometry);
+          const lineMat = new THREE.LineBasicMaterial({ color: 0xf5d0fe, linewidth: 2 });
+          const line = new THREE.LineSegments(edges, lineMat);
+          mesh.add(line);
+
+          mesh.scale.setScalar(0.01);
+
+          // Orbital placement around galaxy
+          const r = 16 + Math.random() * 85;
+          const theta = Math.random() * Math.PI * 2;
+          const yOffset = (Math.random() - 0.5) * 6;
+
+          const x = r * Math.cos(theta);
+          const y = yOffset;
+          const z = r * Math.sin(theta);
+
+          mesh.position.set(x, y, z);
+          mesh.lookAt(0, y, 0);
+
+          mesh.userData = {
+            baseY: y,
+            floatSpeed: 0.5 + Math.random() * 1.5,
+            floatOffset: Math.random() * Math.PI * 2,
+            targetScale: 1.0
+          };
+
+          photoMeshes.push(mesh);
+          photoGalaxyGroup.add(mesh);
+        });
+
+        currentLoaded += chunk.length;
+        const pct = Math.round((currentLoaded / urls.length) * 100);
+        progressBar.style.width = pct + '%';
+        progressText.textContent = `Loading Krishna memories...`;
+      }
+
+      scene.add(photoGalaxyGroup);
+    }
+
+    // Generate Main Particle Galaxy
+    function generateGalaxyParticles(colorIn = '#ff44aa', colorOut = '#7c3aed', count = 60000, radiusMax = 100, opacity = 1.0) {
+      const params = { count, size: 0.015, radius: radiusMax, branches: 4, spin: 1, randomness: 0.4, randomnessPower: 3 };
+      const geometry = new THREE.BufferGeometry();
+      const positions = new Float32Array(params.count * 3);
+      const colors = new Float32Array(params.count * 3);
+      const colorInside = new THREE.Color(colorIn);
+      const colorOutside = new THREE.Color(colorOut);
+
+      for (let i = 0; i < params.count; i++) {
+        const i3 = i * 3;
+        const radius = Math.random() * params.radius;
+        const spinAngle = radius * params.spin;
+        const branchAngle = (i % params.branches) / params.branches * Math.PI * 2;
+
+        const randomX = Math.pow(Math.random(), params.randomnessPower) * (Math.random() < 0.5 ? 1 : -1) * params.randomness * radius;
+        const randomY = Math.pow(Math.random(), params.randomnessPower) * (Math.random() < 0.5 ? 1 : -1) * params.randomness * (radius * 0.15);
+        const randomZ = Math.pow(Math.random(), params.randomnessPower) * (Math.random() < 0.5 ? 1 : -1) * params.randomness * radius;
+
+        positions[i3] = Math.cos(branchAngle + spinAngle) * radius + randomX;
+        positions[i3 + 1] = randomY;
+        positions[i3 + 2] = Math.sin(branchAngle + spinAngle) * radius + randomZ;
+
+        const mixedColor = colorInside.clone().lerp(colorOutside, radius / params.radius);
+        colors[i3] = mixedColor.r; colors[i3 + 1] = mixedColor.g; colors[i3 + 2] = mixedColor.b;
+      }
+      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+      const material = new THREE.PointsMaterial({
+        size: params.size, sizeAttenuation: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true, transparent: true, opacity: opacity
+      });
+      return new THREE.Points(geometry, material);
+    }
+
+    // Deep Space Starfield
+    function createStarField() {
+      const geo = new THREE.BufferGeometry();
+      const count = 8000;
+      const pos = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) {
+        const i3 = i * 3;
+        const r = 150 + Math.random() * 2500;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.random() * Math.PI;
+        pos[i3] = r * Math.sin(phi) * Math.cos(theta);
+        pos[i3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        pos[i3 + 2] = r * Math.cos(phi);
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      starField = new THREE.Points(geo, new THREE.PointsMaterial({
+        size: 0.25, color: 0xffffff, transparent: true, opacity: 0.35, sizeAttenuation: true
+      }));
+      scene.add(starField);
+    }
+
+    // 3D Heart Extrusion Geometry Helper
+    function createHeartGeometry(scale = 1.2) {
+      const heartShape = new THREE.Shape();
+      const x = 0, y = 0;
+      heartShape.moveTo(x + 0, y + 0.8);
+      heartShape.bezierCurveTo(x + 0, y + 0.8, x - 0.05, y + 1.5, x - 1.2, y + 1.5);
+      heartShape.bezierCurveTo(x - 2.5, y + 1.5, x - 2.5, y - 0.7, x - 2.5, y - 0.7);
+      heartShape.bezierCurveTo(x - 2.5, y - 1.8, x - 1.2, y - 2.8, x + 0, y - 3.8);
+      heartShape.bezierCurveTo(x + 1.2, y - 2.8, x + 2.5, y - 1.8, x + 2.5, y - 0.7);
+      heartShape.bezierCurveTo(x + 2.5, y - 0.7, x + 2.5, y + 1.5, x + 1.2, y + 1.5);
+      heartShape.bezierCurveTo(x + 0.5, y + 1.5, x + 0, y + 0.8, x + 0, y + 0.8);
+
+      const extrudeSettings = {
+        depth: 1.4,
+        bevelEnabled: true,
+        bevelSegments: 5,
+        steps: 2,
+        bevelSize: 0.4,
+        bevelThickness: 0.4
+      };
+
+      const geo = new THREE.ExtrudeGeometry(heartShape, extrudeSettings);
+      geo.center();
+      geo.scale(scale, scale, scale);
+      return geo;
+    }
+
+    // 3D Heart Galactic Core (Replaced bright sphere with elegant 3D heart)
+    function createGalacticCore() {
+      galacticCore = new THREE.Group();
+
+      const heartGeo = createHeartGeometry(1.6);
+      const heartMat = new THREE.MeshStandardMaterial({
+        color: 0xff2b75,
+        emissive: 0xff1053,
+        emissiveIntensity: 0.7,
+        roughness: 0.25,
+        metalness: 0.6
+      });
+      const heartMesh = new THREE.Mesh(heartGeo, heartMat);
+
+      const auraGeo = createHeartGeometry(1.9);
+      const auraMat = new THREE.MeshBasicMaterial({
+        color: new THREE.Color(1.2, 0.3, 0.8),
+        transparent: true,
+        opacity: 0.25,
+        blending: THREE.AdditiveBlending,
+        side: THREE.DoubleSide
+      });
+      const aura = new THREE.Mesh(auraGeo, auraMat);
+
+      const light = new THREE.PointLight(0xff55aa, 1.8, 180);
+
+      galacticCore.add(heartMesh);
+      galacticCore.add(aura);
+      galacticCore.add(light);
+      scene.add(galacticCore);
+    }
+
+    // Nebula Sprites
+    function createNebulaClouds(count = 40, spread = 80) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256; canvas.height = 256;
+      const ctx = canvas.getContext('2d');
+      for (let j = 0; j < 5; j++) {
+        const cx = 128 + (Math.random() - 0.5) * 80;
+        const cy = 128 + (Math.random() - 0.5) * 80;
+        const r = 40 + Math.random() * 60;
+        const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+        grad.addColorStop(0, 'rgba(255,255,255,0.8)');
+        grad.addColorStop(0.4, 'rgba(255,255,255,0.2)');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 256, 256);
+      }
+      const texture = new THREE.CanvasTexture(canvas);
+      const group = new THREE.Group();
+
+      for (let i = 0; i < count; i++) {
+        const mat = new THREE.SpriteMaterial({
+          map: texture,
+          color: new THREE.Color().setHSL(Math.random(), 0.8, 0.6),
+          transparent: true, opacity: 0.045,
+          blending: THREE.AdditiveBlending, depthWrite: false,
+          rotation: Math.random() * Math.PI * 2
+        });
+        const sprite = new THREE.Sprite(mat);
+        const r = 10 + Math.random() * spread;
+        const theta = Math.random() * Math.PI * 2;
+        const yOffset = (Math.random() - 0.5) * (spread * 0.25);
+        sprite.position.set(r * Math.cos(theta), yOffset, r * Math.sin(theta));
+        const scaleX = (spread * 0.25) + Math.random() * (spread * 0.5);
+        const scaleY = (spread * 0.25) + Math.random() * (spread * 0.5);
+        sprite.scale.set(scaleX, scaleY, 1);
+        group.add(sprite);
+      }
+      return group;
+    }
+
+    // Shooting Stars
+    function createShootingStars() {
+      const geometry = new THREE.PlaneGeometry(0.15, 6);
+      const baseMat = new THREE.MeshBasicMaterial({
+        transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, side: THREE.DoubleSide
+      });
+
+      for (let i = 0; i < 20; i++) {
+        const mat = baseMat.clone();
+        mat.color.setHSL(Math.random(), 1.0, 0.7);
+        const mesh = new THREE.Mesh(geometry, mat);
+        resetShootingStar(mesh);
+        mesh.userData.delay = Math.random() * 500;
+        scene.add(mesh);
+        shootingStars.push(mesh);
+      }
+    }
+
+    function resetShootingStar(mesh) {
+      const r = 150 + Math.random() * 100;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(Math.random() * 2 - 1);
+      mesh.position.set(
+        r * Math.sin(phi) * Math.cos(theta),
+        r * Math.sin(phi) * Math.sin(theta),
+        r * Math.cos(phi)
+      );
+      const target = new THREE.Vector3((Math.random() - 0.5) * 50, (Math.random() - 0.5) * 20, (Math.random() - 0.5) * 50);
+      mesh.lookAt(target);
+      mesh.rotateX(Math.PI / 2);
+      const speed = 1 + Math.random() * 2;
+      const dir = new THREE.Vector3().subVectors(target, mesh.position).normalize();
+      mesh.userData.velocity = dir.multiplyScalar(speed);
+      mesh.userData.life = 0;
+      mesh.userData.maxLife = 50 + Math.random() * 50;
+      mesh.userData.delay = 0;
+      mesh.material.opacity = 0.85;
+    }
+
+    // Floating 3D Text: "HAPPY BIRTHDAY KRISHNA" above Heart
+    function createAestheticText() {
+      textGroup = new THREE.Group();
+      scene.add(textGroup);
+
+      const loader = new FontLoader();
+      loader.load('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/fonts/helvetiker_regular.typeface.json', font => {
+        const textMatFront = new THREE.MeshStandardMaterial({
+          color: 0xffffff, emissive: 0xff44aa, emissiveIntensity: 1.2, roughness: 0.2, metalness: 0.8
+        });
+        const textMatSide = new THREE.MeshStandardMaterial({
+          color: 0xc084fc, emissive: 0x9333ea, emissiveIntensity: 0.8, roughness: 0.4, metalness: 1.0
+        });
+
+        const textGeo = new TextGeometry("HAPPY BIRTHDAY KRISHNA", {
+          font: font, size: 1.5, height: 0.15, curveSegments: 32,
+          bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.02, bevelOffset: 0, bevelSegments: 4
+        });
+        textGeo.center();
+        const mainText = new THREE.Mesh(textGeo, [textMatFront, textMatSide]);
+        mainText.position.y = 8.5;
+        textGroup.add(mainText);
+      });
+    }
+
+    // Distant Orbiting Background Galaxies
+    function createDistantGalaxies() {
+      const colorsIn = ['#ff4400', '#00ffcc', '#aa00ff', '#ffdd00', '#0044ff', '#ff00ff', '#ffff00', '#00ffff', '#ff4500', '#8a2be2'];
+      const colorsOut = ['#ff0044', '#0088ff', '#4400ff', '#ff8800', '#000044', '#ff0066', '#ffa500', '#40e0d0', '#ff1493', '#4b0082'];
+
+      for (let i = 0; i < 10; i++) {
+        const distGroup = new THREE.Group();
+        const pts = generateGalaxyParticles(colorsIn[i], colorsOut[i], 2500, 50, 0.15);
+        const clds = createNebulaClouds(8, 50);
+        distGroup.add(pts);
+        distGroup.add(clds);
+
+        const dist = 600 + Math.random() * 800;
+        const angle = (i / 10) * Math.PI * 2 + Math.random() * 0.5;
+        const yVal = (Math.random() - 0.5) * 1400;
+
+        distGroup.position.set(Math.cos(angle) * dist, yVal, Math.sin(angle) * dist);
+        distGroup.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+        const s = 0.4 + Math.random() * 0.7;
+        distGroup.scale.set(s, s, s);
+
+        distGroup.userData = {
+          orbitRadius: dist,
+          orbitSpeed: (0.002 + Math.random() * 0.003) * (Math.random() > 0.5 ? 1 : -1),
+          currentAngle: angle,
+          yPos: yVal,
+          spinSpeed: 0.001 + Math.random() * 0.002
+        };
+
+        scene.add(distGroup);
+        distantGalaxies.push(distGroup);
+      }
+    }
+
+    // Master Three.js Init
+    async function initThreeGalaxy() {
+      if (isGalaxyInitialized) return;
+      isGalaxyInitialized = true;
+
+      initLoadingCanvas();
+
+      scene = new THREE.Scene();
+      camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 4000);
+      camera.position.set(0, 150, 400);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setClearColor(0x010103);
+      mountEl.appendChild(renderer.domElement);
+
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+      scene.add(ambientLight);
+
+      controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.02;
+      controls.maxDistance = 2500;
+      controls.minDistance = 5;
+
+      controls.addEventListener('start', () => {
+        if (cameraTween) cameraTween.kill();
+        userInteracted = true;
+      });
+
+      createGalacticCore();
+      galaxyPoints = generateGalaxyParticles('#ff44aa', '#7c3aed', 60000, 95);
+      scene.add(galaxyPoints);
+      createStarField();
+      createShootingStars();
+      createAestheticText();
+      nebulaGroup = createNebulaClouds();
+      scene.add(nebulaGroup);
+      createDistantGalaxies();
+
+      // Scan & build photo galaxy
+      loadedPhotoUrls = await scanPhotos();
+      await createPhotoGalaxyOptimized(loadedPhotoUrls);
+
+      // Softened Postprocessing Bloom (Balanced glow so heart is clear & beautiful)
+      const renderScene = new RenderPass(scene, camera);
+      const bloomPass = new UnrealBloomPass(
+        new THREE.Vector2(window.innerWidth, window.innerHeight),
+        0.8, 0.4, 0.95
+      );
+      composer = new EffectComposer(renderer);
+      composer.addPass(renderScene);
+      composer.addPass(bloomPass);
+
+      window.addEventListener('resize', onWindowResize);
+
+      // Hide loading screen smoothly
+      setTimeout(() => {
+        loadingScreen.style.opacity = '0';
+        setTimeout(() => {
+          loadingScreen.style.visibility = 'hidden';
+          cancelAnimationFrame(loadingAnimId);
+        }, 1200);
+      }, 1000);
+
+      animate();
+    }
+
+    function onWindowResize() {
+      if (camera && renderer && composer) {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        composer.setSize(window.innerWidth, window.innerHeight);
+      }
+    }
+
+    function animate() {
+      animationFrameId = requestAnimationFrame(animate);
+      if (!composer) return;
+
+      const time = clock.getElapsedTime();
+
+      if (galaxyPoints) galaxyPoints.rotation.y += 0.001;
+      if (starField) starField.rotation.y += 0.0005;
+      if (photoGalaxyGroup) photoGalaxyGroup.rotation.y += 0.0015;
+      if (nebulaGroup) nebulaGroup.rotation.y += 0.0008;
+
+      distantGalaxies.forEach(g => {
+        g.userData.currentAngle += g.userData.orbitSpeed * 0.1;
+        g.position.x = Math.cos(g.userData.currentAngle) * g.userData.orbitRadius;
+        g.position.z = Math.sin(g.userData.currentAngle) * g.userData.orbitRadius;
+        g.rotateY(g.userData.spinSpeed);
+      });
+
+      if (galacticCore) {
+        const scale = 1 + Math.sin(time * 2) * 0.05;
+        galacticCore.scale.set(scale, scale, scale);
+        galacticCore.rotation.y = Math.sin(time * 0.5) * 0.2;
+      }
+
+      if (textGroup) {
+        textGroup.position.y = Math.sin(time * 1.5) * 0.8;
+      }
+
+      photoMeshes.forEach(mesh => {
+        if (mesh.scale.x < mesh.userData.targetScale) {
+          mesh.scale.setScalar(mesh.scale.x + (mesh.userData.targetScale - mesh.scale.x) * 0.05);
+        }
+        mesh.position.y = mesh.userData.baseY + Math.sin(time * mesh.userData.floatSpeed + mesh.userData.floatOffset) * 1.5;
+      });
+
+      shootingStars.forEach(star => {
+        if (star.userData.delay > 0) {
+          star.userData.delay -= 1;
+          star.visible = false;
+          return;
+        }
+        star.visible = true;
+        star.position.addScaledVector(star.userData.velocity, 1);
+        star.userData.life += 1;
+        star.material.opacity = Math.max(0, 0.85 * (1 - (star.userData.life / star.userData.maxLife)));
+        if (star.userData.life >= star.userData.maxLife) {
+          resetShootingStar(star);
+        }
+      });
+
+      // Smooth Parametric Camera Roaming
+      if (controls && isStarted && !userInteracted && startParametricRoaming) {
+        const t = time * 0.15;
+        const radius = 45 + Math.sin(t * 1.3) * 15 + Math.cos(t * 0.8) * 10;
+        const angle = t * 1.5 + Math.sin(t * 0.5) * 1.0;
+        const height = Math.sin(t * 0.9) * 20 + Math.cos(t * 0.4) * 15;
+
+        const targetX = Math.cos(angle) * radius;
+        const targetY = height;
+        const targetZ = Math.sin(angle) * radius;
+
+        camera.position.lerp(new THREE.Vector3(targetX, targetY, targetZ), 0.02);
+        controls.target.lerp(new THREE.Vector3(Math.sin(t) * 5, Math.cos(t) * 5, 0), 0.02);
+      } else if (controls && !isStarted) {
+        controls.target.y = Math.sin(time * 0.6) * 1.8;
+        controls.target.x = Math.cos(time * 0.4) * 0.8;
+      }
+
+      if (controls) {
+        if (isStarted && !userInteracted) {
+          camera.lookAt(controls.target);
+        } else {
+          controls.update();
+        }
+      }
+
+      composer.render();
+    }
+
+    // Start Orbit CTA Handler
+    exploreBtn.addEventListener('click', () => {
+      isStarted = true;
+      userInteracted = false;
+      startParametricRoaming = false;
+      welcomeCard.style.opacity = '0';
+      welcomeCard.style.transform = 'scale(0.9) translateY(20px)';
+      setTimeout(() => welcomeCard.style.display = 'none', 800);
+
+      if (camera && controls) {
+        controls.autoRotate = false;
+        cameraTween = gsap.to(camera.position, {
+          duration: 2.5,
+          x: 0, y: 10, z: 65,
+          ease: "power2.inOut",
+          onComplete: () => {
+            startParametricRoaming = true;
+          }
+        });
+      }
+    });
+
+    // Open/Close Handlers
+    function openGalaxy() {
+      overlay.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      initThreeGalaxy();
+    }
+
+    function closeGalaxy() {
+      overlay.classList.remove('open');
+      document.body.style.overflow = 'auto';
+    }
+
+    openBtn.addEventListener('click', openGalaxy);
+    openNavBtn.addEventListener('click', openGalaxy);
+    closeBtn.addEventListener('click', closeGalaxy);
+  </script>
+
+</body>
+
+</html>
