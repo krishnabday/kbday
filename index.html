@@ -895,7 +895,7 @@
     function renderCountdown() {
       const now = new Date();
       // Set to a fixed target date (July 25, 2026) so it never rolls over to the next year
-      const target = new Date(2026, 6, 25, 0, 0, 0); // Month 6 is July
+      const target = new Date(2026, 6, 23, 0, 0, 0); // Month 6 is July
       const diff = target - now;
 
       const box = (label, val) => `<div class="pill" style="background:var(--bg-card); text-align:center; min-width:64px; font-family:'Fredoka',sans-serif;"><div style="font-size:1.3rem; font-weight:700;">${val}</div><div style="font-size:.65rem; letter-spacing:.05em; text-transform:uppercase;">${label}</div></div>`;
